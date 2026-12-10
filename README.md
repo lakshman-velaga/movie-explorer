@@ -5,7 +5,9 @@ A movie browsing app built with React and Vite.
 🔗 **Live demo:** [movie-explorer-silk-five.vercel.app](https://movie-explorer-silk-five.vercel.app)
 
 ## Features
-- Browse movies in a card layout
+- Browse a local sample movie catalog with no API key required
+- Search by title, sort by year, and load more matching movies
+- Switch between light and dark mode
 - Open a movie to see its details
 - Responsive design for mobile and desktop
 

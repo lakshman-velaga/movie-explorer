@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import './App.css'
 import mockMovies from './Data/mockMovies'
 import MovieCard from './Components/MoviesCard'
@@ -11,8 +11,6 @@ const MOVIES_INITIAL=20
 const MOVIES_PER_LOAD=10
 
 const App = () => {
-
-  const [movies,setMovies]=useState([])
 
   const [visibleCount,setVisibleCount]=useState(MOVIES_INITIAL)
 
@@ -27,15 +25,16 @@ const App = () => {
  
 
               
-  useEffect(()=>{
-    setMovies(mockMovies)
-  },[])
-  
+  const handleSearch = (value) => {
+    setSearchTerm(value)
+    setVisibleCount(MOVIES_INITIAL)
+  }
+
   const handleMoreMovies=()=>{
     setVisibleCount((prev)=>prev+MOVIES_PER_LOAD)
   }
 
-  const filterMovie =movies.filter((movie)=>movie.title.toLowerCase().includes(searchTerm.toLowerCase()))
+  const filterMovie =mockMovies.filter((movie)=>movie.title.toLowerCase().includes(searchTerm.trim().toLowerCase()))
 
   if(sortYear === 'asc'){
     filterMovie.sort((a,b) =>a .year - b.year)
@@ -48,8 +47,9 @@ const App = () => {
    
   return (
     <div className={darkMode?"app dark":"app"}>
-      <Header searchTerm={searchTerm} setSearchTerm={setSearchTerm} sortYear={sortYear} setSortYear={setSortYear}
+      <Header searchTerm={searchTerm} setSearchTerm={handleSearch} sortYear={sortYear} setSortYear={setSortYear}
       darkMode={darkMode} setDarkMode={setDarkMode}/>
+      {filterMovie.length === 0 && <p role="status">No movies found.</p>}
       <div className='movies-list'>
         {
           displayedMovies.map((movie)=>(
@@ -58,7 +58,7 @@ const App = () => {
         }
       </div>
       {
-        visibleCount<movies.length && (
+        visibleCount < filterMovie.length && (
         <div className='load-more-container'>
         <button className='load-more-btn' onClick={handleMoreMovies}>Show More</button>
       </div>
