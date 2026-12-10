@@ -4,16 +4,17 @@ import './Styles/Header.css'
 const Header = ({searchTerm,setSearchTerm,sortYear,setSortYear,darkMode,setDarkMode}) => {
   return (<header>
     <div className='logo'>
-        <h1>Coders Movie</h1>
+        <h1>Movie Explorer</h1>
     </div>
     <div className='header-controls'>
-            <input type="text" placeholder='Search Movies.........' 
+            <input type="search" aria-label="Search movies" placeholder='Search Movies.........'
             value={searchTerm} 
             onChange={(e)=>setSearchTerm(e.target.value)}
             />
 
             <select 
-            value={sortYear || " "} 
+            aria-label="Sort by year"
+            value={sortYear ?? ""}
             onChange={(e)=>setSortYear(e.target.value)}
             >
                 <option value="">Sort by Year</option>
@@ -23,7 +24,7 @@ const Header = ({searchTerm,setSearchTerm,sortYear,setSortYear,darkMode,setDarkM
             <label>
                 <input type='checkbox' 
                 checked={darkMode} 
-                onClick={()=> setDarkMode(!darkMode)}/>
+                onChange={(e)=>setDarkMode(e.target.checked)}/>
                 Dark Mode
             </label>
         </div>
